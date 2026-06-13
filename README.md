@@ -1,207 +1,144 @@
+<div align="center">
+
 # SABPF: Scalable Automated Bias Prioritization Framework
+**An End-to-End Machine Learning Fairness Auditing Framework**
 
-SABPF is an end-to-end machine learning fairness auditing project built with Python and Streamlit. It trains multiple classification models on real-world tabular datasets, detects demographic and intersectional bias across subgroups, validates disparities with statistical testing, ranks findings by severity, and exports governance-ready reports.
+[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://streamlit.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Fairlearn](https://img.shields.io/badge/fairlearn-supported-blue.svg)](https://fairlearn.org/)
+[![Scikit-learn](https://img.shields.io/badge/scikit--learn-integrated-orange.svg)](https://scikit-learn.org/)
 
-This project is designed for academic demonstration, fairness analysis workflows, and applied responsible AI experimentation.
+*Prioritize critical machine learning biases with rigorous statistical validation and interactive reporting.*
 
-## Core Features
+</div>
 
-- Train multiple machine learning models on benchmark or custom tabular datasets.
-- Audit model predictions for subgroup and intersectional bias.
-- Compute fairness metrics such as Demographic Parity Difference, Disparate Impact Ratio, and Equal Opportunity Difference.
-- Apply statistical validation using p-values, effect sizes, confidence intervals, and false discovery rate correction.
-- Rank findings with a Bias Severity Score (BSS) so the most important issues are reviewed first.
-- Explore results in an interactive Streamlit dashboard.
-- Export PDF and JSON governance artifacts.
-- Use an optional AI assistant backed by environment-based API keys.
+---
 
-## Supported Workflows
+Machine learning models inherently risk amplifying historical biases present in their training data. **SABPF (Scalable Automated Bias Prioritization Framework)** solves this by providing an end-to-end Machine Learning pipeline and interactive dashboard that trains predictive models, discovers demographic biases across distinct subgroups, validates them with strict statistical tests, and ranks findings by severity to prevent "alert fatigue."
 
-SABPF supports two main ways of working:
+Designed for academic demonstrations, fairness analysis workflows, and applied responsible AI experimentation.
 
-1. Built-in fairness benchmark datasets.
-2. Custom CSV upload where the user selects the target column and protected attributes.
+<details>
+  <summary><b>📖 Table of Contents</b></summary>
+  
+  - [Features](#-features)
+  - [System Architecture](#-system-architecture)
+  - [Tech Stack](#-tech-stack)
+  - [Installation & Quick Start](#-installation--quick-start)
+  - [Usage Workflow](#-usage-workflow)
+  - [Project Structure](#-project-structure)
+  - [License](#-license)
+</details>
 
-After loading data, the app lets you preprocess, train models, evaluate model quality, run a fairness audit, inspect intersectional findings, review statistical evidence, and export reports.
+---
 
-## Tech Stack
+## ✨ Features
 
-- Python
-- Streamlit
-- Pandas and NumPy
-- Scikit-learn
-- XGBoost
-- Plotly
-- SciPy and Statsmodels
-- Fairlearn and AIF360
-- ReportLab
-- Python Dotenv
+- **🤖 Automated Model Training:** Train and evaluate multiple models (Logistic Regression, Random Forest, XGBoost, SVM) concurrently on real-world benchmark datasets or custom CSV uploads.
+- **🔍 Comprehensive Bias Discovery:** Automatically scan for single-attribute (e.g., Race) and intersectional (e.g., Race + Gender) biases.
+- **📊 Robust Fairness Metrics:** Compute Demographic Parity Difference (DPD), Disparate Impact Ratio (DIR), and Equal Opportunity Difference (EOD).
+- **📈 Strict Statistical Validation:** Go beyond basic metrics with Z-Tests, Cohen's h effect size, Bootstrap Confidence Intervals, and False Discovery Rate (FDR) corrections.
+- **🏆 Bias Severity Score (BSS):** Intelligently rank bias findings into Critical, High, Medium, and Low tiers to prioritize mitigation efforts.
+- **📑 Governance Reporting:** One-click export of compliance-ready PDF and JSON governance artifacts.
+- **💬 AI Assistant Integration:** Built-in conversational AI (via Gemini/Groq) to help interpret results and metrics.
 
-## Project Structure
+---
 
-```text
-sabpf/
-|-- bias/
-|   |-- ai_assistant.py
-|   |-- detector.py
-|   |-- explainer.py
-|   |-- metrics.py
-|   |-- ranker.py
-|   `-- statistical.py
-|-- data/
-|   |-- loaders.py
-|   `-- preprocessor.py
-|-- models/
-|   |-- evaluator.py
-|   |-- trainer.py
-|   `-- saved/
-|-- reports/
-|   `-- generator.py
-|-- ui/
-|   `-- app.py
-|-- .env.example
-|-- .gitignore
-|-- project_documentation.md
-|-- README.md
-`-- requirements.txt
-```
+## 🏗️ System Architecture
 
-## Built-In Datasets
+The framework is highly modular, splitting responsibilities cleanly:
 
-The project includes loaders for commonly used fairness-related datasets:
+1. **Data Management:** Handles ingestion of benchmark datasets (Adult Income, COMPAS, German Credit) and robust processing for custom uploads.
+2. **Model Training Pipeline:** Dynamically builds and evaluates classifiers, calculating AUC-ROC and Accuracy.
+3. **Bias Detection Engine:** The core analytical heart that isolates subgroups and computes disparity metrics.
+4. **Statistical Validation Module:** Applies rigorous mathematics to ensure flagged biases are statistically significant, not just random noise.
+5. **Interactive Dashboard:** A rich, user-friendly Streamlit web interface uniting all components.
 
-- Adult Income
-- COMPAS Recidivism
-- German Credit
-- Bank Marketing
-- Law School Admissions
+---
 
-The exact protected attributes depend on the loader configuration inside the project.
+## 💻 Tech Stack
 
-## Models Used
+- **Core & Data:** `Python`, `Pandas`, `NumPy`
+- **Machine Learning:** `Scikit-learn`, `XGBoost`
+- **Fairness & Statistics:** `Fairlearn`, `AIF360`, `SciPy`, `Statsmodels`
+- **Frontend / UI:** `Streamlit`, `Plotly`
+- **Reporting:** `ReportLab`
 
-The training pipeline supports multiple classification models, including:
+---
 
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- XGBoost
-- Support Vector Machine with RBF kernel
+## 🚀 Installation & Quick Start
 
-Pretrained artifacts are stored in `models/saved/` when available.
-
-## Bias Metrics and Analysis
-
-The fairness engine focuses on subgroup discovery and prioritization. The project evaluates:
-
-- Demographic Parity Difference (DPD)
-- Disparate Impact Ratio (DIR)
-- Equal Opportunity Difference (EOD)
-- Statistical significance
-- Effect size
-- Confidence intervals
-- Bias Severity Score (BSS)
-
-The system also supports intersectional analysis so combinations such as race plus gender can be audited together.
-
-## Dashboard Pages
-
-The Streamlit app includes these major sections:
-
-- `Dataset Explorer`: dataset size, target balance, and protected attribute distributions.
-- `Model Training`: train or load supported models and compare ROC performance.
-- `Bias Analysis`: run subgroup audits and rank disparities by severity.
-- `Intersectional Explorer`: inspect top intersectional bias findings.
-- `Statistical Report`: review p-values, corrected p-values, and effect sizes.
-- `Gov Report Export`: generate PDF and JSON governance reports.
-- `SABPF AI Assistant`: ask project- and results-related questions using configured AI keys.
-
-## Installation
-
-### 1. Clone or download the project
-
+### 1. Clone the repository
 ```bash
-git clone <your-repository-url>
-cd sabpf
+git clone https://github.com/your-username/SABPF-Bias-Detection.git
+cd SABPF-Bias-Detection
 ```
 
-### 2. Create and activate a virtual environment
-
-Windows PowerShell:
-
+### 2. Set up a virtual environment
 ```powershell
+# Windows
 python -m venv .venv
 .venv\Scripts\Activate.ps1
+
+# Linux / macOS
+python -m venv .venv
+source .venv/bin/activate
 ```
 
 ### 3. Install dependencies
-
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
-
-Create a local `.env` file in the project root using `.env.example` as a template.
-
-Example:
-
+### 4. Configure Environment Variables
+Create a `.env` file in the root directory based on the provided example to enable the AI assistant:
 ```env
 GEMINI_API_KEY=your_key_here
 GROQ_API_KEY=your_key_here
 ```
 
-The `.env` file is ignored by Git and should never be pushed to GitHub.
-
-## Running the App
-
+### 5. Launch the Dashboard
 ```bash
 streamlit run ui/app.py
 ```
+The application will be available at `http://localhost:8501`.
 
-Then open the local Streamlit URL shown in the terminal, usually `http://localhost:8501`.
+---
 
-## Typical Usage Flow
+## 🧭 Usage Workflow
 
-1. Start the Streamlit app.
-2. Choose a built-in dataset or upload a custom CSV.
-3. Select the target label and protected attributes if using custom data.
-4. Load and preprocess the data.
-5. Train selected models or load pretrained ones.
-6. Run the comprehensive bias audit.
-7. Review subgroup rankings, charts, and statistical evidence.
-8. Export PDF or JSON governance reports if needed.
+1. **Upload / Select Data:** Choose a built-in dataset or upload your own CSV, mapping the target variable and protected attributes.
+2. **Train Models:** Select which classification models to train. Compare their base performance via ROC curves.
+3. **Run Audit:** Execute the automated bias scan to discover disparities across subgroups.
+4. **Prioritize:** Review the interactive heatmap and ranked dataframes sorted by the **Bias Severity Score**.
+5. **Validate:** Check the "Statistical Report" tab to review p-values and effect sizes.
+6. **Export:** Download the final compliance PDF/JSON artifacts.
 
-## Git and GitHub Notes
+---
 
-This repository now includes a `.gitignore` file that excludes:
+## 📁 Project Structure
 
-- `.env`
-- virtual environments
-- Python cache files
-- generated report output
+```text
+SABPF-Bias-Detection/
+├── bias/                   # Core analytical engine (metrics, statistical tests, ranking)
+├── data/                   # Data ingestion and preprocessing loaders
+├── docs/                   # Detailed technical documentation and reports
+├── models/                 # Model training, evaluation, and saved artifacts
+├── reports/                # PDF and JSON governance report generators
+├── ui/                     # Streamlit frontend application
+├── requirements.txt        # Project dependencies
+├── .env.example            # Environment variables template
+└── README.md               # Project documentation
+```
 
-That means your secret API keys will stay local and will not be uploaded when you push the project.
+---
 
-## Recommended Files to Keep in Git
+## 📄 License
 
-- source code under `bias/`, `data/`, `models/`, `reports/`, and `ui/`
-- `requirements.txt`
-- `README.md`
-- `.env.example`
-- project documentation files
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## License
-
-Add your preferred license here before publishing, such as MIT, Apache-2.0, or a university/project-specific license.
-
-## Author Notes
-
-This project is well suited for:
-
-- final-year academic projects
-- responsible AI demonstrations
-- fairness auditing prototypes
-- model governance showcases
-
-If you publish this on GitHub, consider also adding screenshots of the Streamlit dashboard and a short demo video link to make the repository stronger.
+---
+<div align="center">
+  <i>Built for responsible AI, fairness analysis, and robust machine learning governance.</i>
+</div>
